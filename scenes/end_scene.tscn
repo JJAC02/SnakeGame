@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bf84qsd0xxrct"]
 
-[ext_resource type="Script" uid="uid://cqme3uwyi1f3i" path="res://scenes/end_scene.gd" id="1_nld2j"]
+[ext_resource type="Script" uid="uid://cqme3uwyi1f3i" path="res://scripts/end_scene.gd" id="1_nld2j"]
 
 [node name="EndScene" type="Control" unique_id=1444289810]
 layout_mode = 3

@@ -1,16 +1,17 @@
+class_name AppleSpawner
 extends Node2D
 
-## Called when the node enters the scene tree for the first time.
-#func _ready() -> void:
-	#pass # Replace with function body.
-	#
-func place_apple(snake_body, GRID_SIZE) -> Vector2i:
-	var available:= []
-	for y in range(GRID_SIZE):
-		for x in range(GRID_SIZE):
-			var spot:= Vector2i(x, y)
+const NO_FREE_CELL := Vector2i(-1, -1)
+
+
+func place_apple(snake_body: Array[Vector2i], grid_size: int) -> Vector2i:
+	var available: Array[Vector2i] = []
+	for y in range(grid_size):
+		for x in range(grid_size):
+			var spot := Vector2i(x, y)
 			if spot not in snake_body:
 				available.append(spot)
+
 	if available.is_empty():
-		return Vector2i(-1,-1)
+		return NO_FREE_CELL
 	return available.pick_random()

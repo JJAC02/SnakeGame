@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://chfk2bh56wsuc"]
 
-[ext_resource type="Script" uid="uid://b5aplio8u2vgk" path="res://scenes/in_game.gd" id="1_7nptk"]
+[ext_resource type="Script" uid="uid://b5aplio8u2vgk" path="res://scripts/in_game.gd" id="1_7nptk"]
 [ext_resource type="TileSet" uid="uid://ber6qoj0bllhm" path="res://assests/gametileset.tres" id="2_cela1"]
 [ext_resource type="Script" uid="uid://nn7c6a36qpyq" path="res://scripts/game_area.gd" id="3_or4b6"]
 [ext_resource type="Script" uid="uid://biajxgltu3dav" path="res://scripts/snake.gd" id="4_6nh0b"]
 [ext_resource type="Script" uid="uid://5jpw50aylpfq" path="res://scripts/environment.gd" id="5_r6ttu"]
+[ext_resource type="PackedScene" uid="uid://tybuk231c2cg" path="res://scenes/pause_menu.tscn" id="6_or4b6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4e07j"]
 bg_color = Color(3.5616756e-06, 0.47652632, 0.68581307, 1)
@@ -14,9 +15,11 @@ bg_color = Color(0, 0.4745098, 0.6862745, 1)
 
 [node name="InGame" type="Control" unique_id=358935348]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_7nptk")
 
 [node name="Pause" type="Button" parent="." unique_id=10759179]
@@ -28,13 +31,10 @@ theme_override_font_sizes/font_size = 30
 text = "Pause"
 
 [node name="Score" type="Label" parent="." unique_id=1689468467]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 80.0
+layout_mode = 0
+offset_left = 100.0
 offset_top = 1.0
-offset_right = 580.0
+offset_right = 600.0
 offset_bottom = 101.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 30
@@ -73,4 +73,19 @@ script = ExtResource("4_6nh0b")
 position = Vector2(0, 100)
 script = ExtResource("5_r6ttu")
 
+[node name="clock" type="Timer" parent="." unique_id=377812316]
+autostart = true
+
+[node name="PauseMenu" parent="." unique_id=295810676 instance=ExtResource("6_or4b6")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[connection signal="pressed" from="Pause" to="." method="_on_pause_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="clock" to="." method="_on_clock_timeout"]

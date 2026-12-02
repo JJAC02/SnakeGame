@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://tybuk231c2cg"]
+
+[node name="PauseMenu" type="Control" unique_id=295810676]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SaveGame" type="Button" parent="." unique_id=1492183046]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 417.0
+offset_right = 500.0
+offset_bottom = 483.0
+text = "Save Game"
+
+[node name="Resume" type="Button" parent="." unique_id=1668585960]
+layout_mode = 0
+offset_left = 301.0
+offset_top = 593.0
+offset_right = 501.0
+offset_bottom = 659.0
+text = "Resume"
+
+[node name="MMenu" type="Button" parent="." unique_id=2061681394]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 502.0
+offset_right = 500.0
+offset_bottom = 568.0
+text = "Main Menu"

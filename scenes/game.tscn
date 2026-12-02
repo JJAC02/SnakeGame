@@ -2,31 +2,32 @@
 
 [ext_resource type="Script" uid="uid://b0ty32plikcic" path="res://scripts/game.gd" id="1_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://bduvols0md0sk" path="res://assests/grass.png" id="2_0tnpc"]
-[ext_resource type="PackedScene" uid="uid://u8ygxctn5obx" path="res://scenes/main_menu.tscn" id="5_p57ef"]
-[ext_resource type="PackedScene" uid="uid://bf84qsd0xxrct" path="res://scenes/end_scene.tscn" id="6_u5sy4"]
-[ext_resource type="PackedScene" uid="uid://chfk2bh56wsuc" path="res://scenes/in_game.tscn" id="8_gee14"]
+
+[sub_resource type="SystemFont" id="SystemFont_4e07j"]
 
 [node name="Game" type="Node" unique_id=1607823543]
 script = ExtResource("1_lbhrr")
 
 [node name="GameBG" type="TextureRect" parent="." unique_id=933399816]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 100.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("2_0tnpc")
+expand_mode = 1
 stretch_mode = 1
 
-[node name="MainMenu" parent="." unique_id=1965709317 instance=ExtResource("5_p57ef")]
+[node name="Screen" type="Node" parent="." unique_id=646304774]
 
-[node name="EndScene" parent="." unique_id=1444289810 instance=ExtResource("6_u5sy4")]
-
-[node name="Pause" type="Control" parent="." unique_id=1725057777]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="InGame" parent="." unique_id=358935348 instance=ExtResource("8_gee14")]
+[node name="Label" type="Label" parent="." unique_id=2001216332]
+z_index = -1
+offset_right = 800.0
+offset_bottom = 100.0
+theme_override_fonts/font = SubResource("SystemFont_4e07j")
+theme_override_font_sizes/font_size = 50
+text = "S  N  A  K  E"
+horizontal_alignment = 1
+vertical_alignment = 1
