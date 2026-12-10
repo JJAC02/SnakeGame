@@ -5,6 +5,8 @@ const IN_GAME := preload("res://scenes/in_game.tscn")
 const END_SCENE := preload("res://scenes/end_scene.tscn")
 const IN_GAME_SCRIPT := preload("res://scripts/in_game.gd")
 
+var user : String
+
 @onready var screen_container: Node = $Screen
 
 
@@ -14,31 +16,33 @@ func _ready() -> void:
 
 func show_main_menu() -> void:
 	var menu = MAIN_MENU.instantiate()
-	menu.game_requested.connect(show_game, CONNECT_DEFERRED)
+	menu.game_requested.connect(start_new_game, CONNECT_DEFERRED)
 	menu.load_requested.connect(load_game, CONNECT_DEFERRED)
 	show_screen(menu)
+
+
+func start_new_game(username: String) -> void:
+	user = username
+	show_game()
 
 
 func show_game(state: Dictionary = {}) -> void:
 	var game = IN_GAME.instantiate()
 	game.load_state = state
+	game.user = user
 	game.game_ended.connect(show_end_scene, CONNECT_DEFERRED)
 	game.main_menu_requested.connect(show_main_menu, CONNECT_DEFERRED)
 	show_screen(game)
 
 
-func load_game() -> void:
-	var file := FileAccess.open(IN_GAME_SCRIPT.SAVE_PATH, FileAccess.READ)
-	if file == null:
-		push_warning("No readable save file was found.")
-		return
-
-	var state: Variant = JSON.parse_string(file.get_as_text())
-	file.close()
+func load_game(username: String) -> void:
+	var saves: Variant = IN_GAME_SCRIPT.read_save_slots()
+	var state: Variant = saves.get(username) if saves is Dictionary else null
 	if not IN_GAME_SCRIPT.is_valid_save(state):
-		push_warning("The save file is invalid.")
+		screen_container.get_node("MainMenu/SaveStatus").text = "No readable save for " + username
 		return
 
+	user = username
 	show_game(state)
 
 

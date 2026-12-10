@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://b0ty32plikcic" path="res://scripts/game.gd" id="1_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://bduvols0md0sk" path="res://assests/grass.png" id="2_0tnpc"]
 
-[sub_resource type="SystemFont" id="SystemFont_4e07j"]
-
 [node name="Game" type="Node" unique_id=1607823543]
 script = ExtResource("1_lbhrr")
 
@@ -22,12 +20,11 @@ stretch_mode = 1
 
 [node name="Screen" type="Node" parent="." unique_id=646304774]
 
-[node name="Label" type="Label" parent="." unique_id=2001216332]
+[node name="Label" type="Label" parent="." unique_id=348722353]
 z_index = -1
 offset_right = 800.0
 offset_bottom = 100.0
-theme_override_fonts/font = SubResource("SystemFont_4e07j")
-theme_override_font_sizes/font_size = 50
+theme_override_font_sizes/font_size = 60
 text = "S  N  A  K  E"
 horizontal_alignment = 1
 vertical_alignment = 1

@@ -62,7 +62,7 @@ navigation_enabled = false
 script = ExtResource("3_or4b6")
 
 [node name="Timer" type="Timer" parent="." unique_id=1121439873]
-wait_time = 0.1
+wait_time = 0.15
 autostart = true
 
 [node name="Snake" type="Node2D" parent="." unique_id=738011593]

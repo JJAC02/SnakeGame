@@ -25,5 +25,34 @@ offset_right = 561.0
 offset_bottom = 484.0
 text = "Load Game"
 
+[node name="Username" type="Label" parent="." unique_id=1407850878]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 158.0
+offset_right = 331.0
+offset_bottom = 181.0
+text = "Username:"
+
+[node name="User" type="LineEdit" parent="." unique_id=776836199]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 211.0
+offset_right = 500.0
+offset_bottom = 261.0
+placeholder_text = "Enter Username"
+
+[node name="SaveStatus" type="Label" parent="." unique_id=734352163]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(400, 400)
+layout_mode = 0
+offset_left = 255.0
+offset_top = 492.0
+offset_right = 555.0
+offset_bottom = 592.0
+text = " "
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
 [connection signal="pressed" from="NewGame" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="LoadGame" to="." method="_on_load_game_pressed"]

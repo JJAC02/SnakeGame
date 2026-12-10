@@ -7,6 +7,7 @@ var score:= 0
 var t:= 0
 var is_paused := false
 
+var user : String
 var apple_pos: Vector2i
 var load_state: Dictionary = {}
 
@@ -82,19 +83,47 @@ static func is_whole_number(value: Variant) -> bool:
 	return value is int or (value is float and is_finite(value) and floor(value) == value)
 
 
+static func read_save_slots() -> Variant:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return {}
+
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if file == null:
+		return null
+
+	var data: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if is_valid_save(data):
+		var legacy_user := str(data.get("user", "")).strip_edges()
+		return {"local" if legacy_user.is_empty() else legacy_user: data}
+
+	if data is Dictionary and data.get("saves") is Dictionary:
+		return data["saves"]
+	return null
+
+
 func _on_save_pressed() -> void:
+	var saves: Variant = read_save_slots()
+	if saves == null:
+		save_button.text = "Save failed"
+		return
+
 	var state := {
 		"snake": snake.get_save_state(),
 		"apple": [apple_pos.x, apple_pos.y],
 		"score": score,
 		"time": t
 	}
-	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	saves[user] = state
+	var pending_path := SAVE_PATH + ".tmp"
+	var file := FileAccess.open(pending_path, FileAccess.WRITE)
 	if file == null:
 		save_button.text = "Save failed"
 		return
-	var saved := file.store_string(JSON.stringify(state))
+	var saved := file.store_string(JSON.stringify({"saves": saves}))
 	file.close()
+	if saved:
+		saved = DirAccess.rename_absolute(pending_path, SAVE_PATH) == OK
 	save_button.text = "Saved" if saved else "Save failed"
 
 
